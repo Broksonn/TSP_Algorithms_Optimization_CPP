@@ -1,0 +1,47 @@
+====================================================================
+INSTRUKCJA OBSŁUGI PROGRAMU - PROJEKTOWANIE EFEKTYWNYCH ALGORYTMÓW
+Zadanie 3: Tabu Search (TSP / ATSP)
+Autor: Mateusz Brokos (275647)
+====================================================================
+
+1. STRUKTURA KATALOGÓW
+Aby program zadziałał poprawnie, w głównym folderze muszą znajdować się:
+- plik wykonywalny (.exe)
+- plik konfiguracyjny (config.txt)
+- folder z instancjami testowymi (domyślnie: /data)
+
+2. URUCHOMIENIE PROGRAMU
+Program działa samodzielnie w oparciu o plik konfiguracyjny. 
+Aby go uruchomić, wystarczy dwukrotnie kliknąć plik .exe lub wywołać go z poziomu konsoli systemowej. Program automatycznie wczyta ustawienia z pliku "config.txt".
+
+3. KONFIGURACJA (config.txt)
+Plik konfiguracyjny składa się z par KLUCZ=WARTOŚĆ. 
+Opis dostępnych parametrów:
+
+FILE_PATH=data/ftv170.atsp
+-> Ścieżka względna do pliku z instancją problemu (format TSPLIB).
+
+MAX_TIME_MIN=15
+-> Maksymalny czas wykonywania algorytmu podany w minutach (warunek stopu).
+
+TABU_TENURE=17
+-> Długość listy Tabu (kadencja). 
+-> ZALECENIE: Dla najlepszych wyników wartość ta powinna wynosić około 10% rozmiaru badanej instancji (n/10).
+
+USE_UB=0
+-> Strategia wyznaczania rozwiązania początkowego:
+   1 - użycie algorytmu Nearest Neighbor (Zalecane dla symetrycznego TSP)
+   0 - losowa permutacja początkowa (Zalecane dla asymetrycznego ATSP, pozwala uniknąć wpadnięcia w silne minima lokalne)
+
+NEIGHBORHOOD=INSERT
+-> Rodzaj generowanego sąsiedztwa:
+   INVERT - odwracanie podciągu (2-opt). Wymagane dla grafów symetrycznych (TSP).
+   INSERT - wstawianie wierzchołka w nowe miejsce. Wymagane dla grafów asymetrycznych (ATSP), aby zapobiec odwracaniu skierowanych wektorów.
+
+USE_ASPIRATION=0
+-> kontrola aspiracji:
+   1 - włączona
+   0 - wyłączona
+
+4. PRZEBIEG DZIAŁANIA
+Podczas działania program na bieżąco informuje o postępach w oknie konsoli, wyświetlając momenty znalezienia nowego najlepszego rozwiązania. Po zakończeniu pracy (osiągnięcie limitu czasu lub spełnienie kryterium zbieżności 50 000 iteracji bez poprawy), program wypisze końcowy koszt trasy, czas wykonania oraz wyznaczoną ścieżkę.

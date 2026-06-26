@@ -1,0 +1,21 @@
+# Plik konfiguracyjny dla algorytmu ACO (TSP)
+# FILE_PATH - Sciezka do pliku z instancja TSPLIB
+FILE_PATH=data/burma14.tsp
+
+# CSV_PATH - Sciezka pliku wynikowego, gdzie dane sa dopisywane przy kazdym zakonczeniu wykonania
+CSV_PATH=wyniki_zad4.csv
+
+# MAX_TIME_MIN - Rozsadny czas wyrażony w minutach (warunek stopu)
+MAX_TIME_MIN=1
+
+# ALPHA - Znaczenie sladu feromonowego
+ALPHA=1.0
+
+# BETA - Znaczenie informacji heurystycznej (1 / dystans)
+BETA=2.0
+
+# RHO - Wspolczynnik wyparowywania feromonu w jednej iteracji (przedzial 0.0 - 1.0)
+RHO=0.1
+
+# ANT_COUNT - Liczba mrowek generowanych w kazdej iteracji
+ANT_COUNT=25

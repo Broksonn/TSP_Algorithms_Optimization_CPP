@@ -1,0 +1,9 @@
+# Plik konfiguracyjny - Projekt PEA 2
+# Sciezka do pliku z danymi (wzgledna)
+# Wybierz algorytm: BEST,DFS,BFS
+
+FILE_PATH=data/sym_15.txt
+STRATEGY=BFS
+MAX_TIME_MIN=15
+
+

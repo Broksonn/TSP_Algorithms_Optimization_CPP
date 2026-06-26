@@ -1,0 +1,6 @@
+# Plik konfiguracyjny - Projekt PEA 1
+# Wybierz algorytm: AUTO, BRUTE_FORCE, NN, RNN, RAND
+ALGORITHM=NN
+
+# Sciezka do pliku z danymi (wzgledna)
+FILE_PATH=data/berlin52.tsp
